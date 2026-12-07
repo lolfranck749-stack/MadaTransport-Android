@@ -1,0 +1,9 @@
+{
+  "name": "MadaTransport",
+  "short_name": "MadaTransport",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f2f5f9",
+  "theme_color": "#10243a",
+  "description": "Application de gestion d'une entreprise de transport"
+}

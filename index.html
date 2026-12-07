@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243a">
+  <title>MadaTransport — Gestion</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="dashboard">
+      <span class="logo">MT</span>
+      <span><strong>MadaTransport</strong><small>Gestion intégrée de transport</small></span>
+    </a>
+    <button id="menuToggle" class="icon-button" aria-label="Ouvrir le menu">☰</button>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="side-title">MENU PRINCIPAL</div>
+      <button class="nav-link active" data-page="dashboard">⌂ <span>Tableau de bord</span></button>
+      <button class="nav-link" data-page="vehicles">🚌 <span>Véhicules</span></button>
+      <button class="nav-link" data-page="passengers">👥 <span>Passagers</span></button>
+      <button class="nav-link" data-page="flights">✈️ <span>Vols internationaux</span></button>
+      <button class="nav-link" data-page="reservations">🎫 <span>Réservations</span></button>
+      <button class="nav-link" data-page="payments">💳 <span>Paiements</span></button>
+      <button class="nav-link" data-page="reports">📊 <span>Rapports</span></button>
+      <div class="side-note">Version de démonstration<br>Stockage local sur cet appareil</div>
+    </aside>
+
+    <main class="main">
+      <section id="page-dashboard" class="page active">
+        <div class="welcome">
+          <div class="eyebrow">BIENVENUE</div>
+          <h1>Tableau de bord</h1>
+          <p>Vue générale de votre entreprise de transport</p>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">✈️</span><div><small>Vols</small><strong id="statFlights">0</strong></div></article>
+          <article class="stat-card"><span class="stat-icon">🚌</span><div><small>Véhicules</small><strong id="statVehicles">0</strong></div></article>
+          <article class="stat-card"><span class="stat-icon">👥</span><div><small>Passagers</small><strong id="statPassengers">0</strong></div></article>
+          <article class="stat-card"><span class="stat-icon">🎫</span><div><small>Réservations</small><strong id="statReservations">0</strong></div></article>
+          <article class="stat-card"><span class="stat-icon">💳</span><div><small>Paiements</small><strong id="statPayments">0</strong></div></article>
+          <article class="stat-card"><span class="stat-icon">💰</span><div><small>Recettes enregistrées</small><strong id="statRevenue">0 Ar</strong></div></article>
+        </div>
+        <div class="quick-grid">
+          <button class="quick-card" data-page="flights">✈️ <b>Gérer les vols</b><small>Ajouter et consulter les vols</small></button>
+          <button class="quick-card" data-page="vehicles">🚌 <b>Gérer les véhicules</b><small>Bus et taxi-brousse</small></button>
+          <button class="quick-card" data-page="passengers">👥 <b>Gérer les passagers</b><small>Fiches des clients</small></button>
+          <button class="quick-card" data-page="reservations">🎫 <b>Gérer les réservations</b><small>Billets et places</small></button>
+        </div>
+        <section class="panel">
+          <div class="panel-heading"><h2>Activités récentes</h2></div>
+          <div id="recentActivities" class="activity-list"></div>
+        </section>
+      </section>
+
+      <section id="page-vehicles" class="page">
+        <div class="page-heading"><div><p class="eyebrow">FLOTTE TERRESTRE</p><h1>Gestion des véhicules</h1><p>Bus et taxi-brousse</p></div></div>
+        <section class="panel">
+          <h2>Ajouter un véhicule</h2>
+          <form id="vehicleForm" class="form-grid">
+            <label>Immatriculation<input id="registration" required maxlength="30" placeholder="Ex : 1234 TBA"></label>
+            <label>Marque<input id="brand" required placeholder="Ex : Mercedes"></label>
+            <label>Modèle<input id="model" required placeholder="Ex : Sprinter"></label>
+            <label>Capacité (places)<input id="capacity" type="number" min="1" max="1000" required placeholder="Ex : 18"></label>
+            <label>Type<select id="vehicleType" required><option value="BUS">Bus</option><option value="TAXI_BROUSSE">Taxi-brousse</option></select></label>
+            <label>État<select id="vehicleStatus"><option value="Disponible">Disponible</option><option value="En maintenance">En maintenance</option><option value="Hors service">Hors service</option></select></label>
+            <div class="form-actions"><button class="primary" type="submit">＋ Ajouter le véhicule</button></div>
+          </form>
+        </section>
+        <section class="panel"><div class="panel-heading"><h2>Liste des véhicules</h2><span id="vehicleTotal" class="count-pill">0</span></div><div id="vehicleList" class="record-list"></div></section>
+      </section>
+
+      <section id="page-passengers" class="page">
+        <div class="page-heading"><div><p class="eyebrow">FICHIER CLIENTS</p><h1>Gestion des passagers</h1><p>Coordonnées des voyageurs</p></div></div>
+        <section class="panel">
+          <h2>Ajouter un passager</h2>
+          <form id="passengerForm" class="form-grid">
+            <label>Nom<input id="passengerName" required placeholder="Nom"></label>
+            <label>Prénom<input id="passengerFirstName" required placeholder="Prénom"></label>
+            <label>Téléphone<input id="passengerPhone" required type="tel" placeholder="034 00 000 00"></label>
+            <label>Email (facultatif)<input id="passengerEmail" type="email" placeholder="nom@email.com"></label>
+            <div class="form-actions"><button class="primary" type="submit">＋ Ajouter le passager</button></div>
+          </form>
+        </section>
+        <section class="panel"><div class="panel-heading"><h2>Liste des passagers</h2><span id="passengerTotal" class="count-pill">0</span></div><div id="passengerList" class="record-list"></div></section>
+      </section>
+
+      <section id="page-flights" class="page">
+        <div class="page-heading"><div><p class="eyebrow">TRANSPORT AÉRIEN</p><h1>Gestion des vols internationaux</h1><p>Programme des vols — données saisies manuellement</p></div></div>
+        <section class="panel">
+          <h2>Ajouter un vol</h2>
+          <form id="flightForm" class="form-grid">
+            <label>Numéro du vol<input id="flightNumber" required placeholder="Ex : MT001"></label>
+            <label>Aéroport de départ<input id="flightDeparture" required placeholder="Ex : Antananarivo (TNR)"></label>
+            <label>Aéroport d'arrivée<input id="flightArrival" required placeholder="Ex : Paris (CDG)"></label>
+            <label>Date et heure de départ<input id="flightDate" type="datetime-local" required></label>
+            <label>Date et heure d'arrivée<input id="arrivalDate" type="datetime-local" required></label>
+            <label>Capacité de l'avion<input id="flightCapacity" type="number" min="1" max="1000" required placeholder="Ex : 180"></label>
+            <div class="form-actions"><button class="primary" type="submit">＋ Ajouter le vol</button></div>
+          </form>
+        </section>
+        <section class="panel"><div class="panel-heading"><h2>Liste des vols</h2><span id="flightTotal" class="count-pill">0</span></div><div id="flightList" class="record-list"></div></section>
+      </section>
+
+      <section id="page-reservations" class="page">
+        <div class="page-heading"><div><p class="eyebrow">BILLETTERIE</p><h1>Gestion des réservations</h1><p>Associer un passager à un vol ou un véhicule</p></div></div>
+        <section class="panel">
+          <h2>Nouvelle réservation</h2>
+          <form id="reservationForm" class="form-grid">
+            <label>Passager<select id="reservationPassenger" required><option value="">Choisir un passager</option></select></label>
+            <label>Type de transport<select id="reservationType" required><option value="Vol">Vol international</option><option value="Terrestre">Bus / Taxi-brousse</option></select></label>
+            <label id="reservationServiceLabel">Vol<select id="reservationService" required><option value="">Choisir un vol</option></select></label>
+            <label>Date de réservation<input id="reservationDate" type="date" required></label>
+            <label>Nombre de places<input id="reservationSeats" type="number" min="1" value="1" required></label>
+            <label>Montant total (Ar)<input id="reservationAmount" type="number" min="0" step="1" required placeholder="Ex : 150000"></label>
+            <label>Statut<select id="reservationStatus"><option value="En attente">En attente</option><option value="Confirmée">Confirmée</option><option value="Annulée">Annulée</option></select></label>
+            <div class="form-actions"><button class="primary" type="submit">＋ Enregistrer la réservation</button></div>
+          </form>
+        </section>
+        <section class="panel"><div class="panel-heading"><h2>Liste des réservations</h2><span id="reservationTotal" class="count-pill">0</span></div><div id="reservationList" class="record-list"></div></section>
+      </section>
+
+      <section id="page-payments" class="page">
+        <div class="page-heading"><div><p class="eyebrow">COMPTABILITÉ SIMPLE</p><h1>Gestion des paiements</h1><p>Enregistrer les règlements associés aux réservations</p></div></div>
+        <section class="panel">
+          <h2>Nouveau paiement</h2>
+          <form id="paymentForm" class="form-grid">
+            <label>Réservation<select id="paymentReservation" required><option value="">Choisir une réservation</option></select></label>
+            <label>Montant payé (Ar)<input id="paymentAmount" type="number" min="1" step="1" required></label>
+            <label>Mode de paiement<select id="paymentMethod"><option>Espèces</option><option>Mobile Money</option><option>Virement bancaire</option><option>Carte bancaire</option></select></label>
+            <label>Date du paiement<input id="paymentDate" type="date" required></label>
+            <div class="form-actions"><button class="primary" type="submit">＋ Enregistrer le paiement</button></div>
+          </form>
+        </section>
+        <section class="panel"><div class="panel-heading"><h2>Historique des paiements</h2><span id="paymentTotal" class="count-pill">0</span></div><div id="paymentList" class="record-list"></div></section>
+      </section>
+
+      <section id="page-reports" class="page">
+        <div class="page-heading"><div><p class="eyebrow">SUIVI D'ACTIVITÉ</p><h1>Rapports et statistiques</h1><p>Résumé calculé à partir des données enregistrées</p></div></div>
+        <div id="reportSummary" class="stats-grid"></div>
+        <section class="panel"><h2>État des réservations</h2><div id="reservationReport" class="report-lines"></div></section>
+        <section class="panel"><h2>Exporter les données</h2><p class="muted">Télécharger une sauvegarde JSON de toutes les données enregistrées sur cet appareil.</p><button id="exportButton" class="primary">Télécharger la sauvegarde</button> <button id="importButton" class="secondary">Importer une sauvegarde JSON</button><input id="importFile" type="file" accept="application/json,.json" hidden></section>
+      </section>
+      <footer class="footer">MadaTransport · Prototype de gestion · Données locales de démonstration</footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav">
+    <button data-page="dashboard" class="active">⌂<small>Accueil</small></button>
+    <button data-page="flights">✈<small>Vols</small></button>
+    <button data-page="vehicles">🚌<small>Transport</small></button>
+    <button data-page="passengers">👥<small>Clients</small></button>
+    <button data-page="reservations">🎫<small>Billets</small></button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="database.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
